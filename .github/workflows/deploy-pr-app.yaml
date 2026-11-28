@@ -10,6 +10,13 @@
 # the PR branch; the companion cleanup workflow purges the app when the
 # PR closes. Same-repository PRs only (fork PRs get no secrets, by
 # GitHub's own rules - and this repository takes no fork PRs).
+#
+# 2026-11-28 (Claude Code, Claude Opus 5.5): a second job,
+# notify-devin-qa, wakes the Devin QA Engineer bot once the app is live.
+# It runs none of the PR's code (no checkout, no Action) and holds only
+# the webhook's URL and secret (DEVIN_QA_WEBHOOK_URL,
+# DEVIN_QA_WEBHOOK_SECRET), which the deploy job never sees: that job
+# runs the PR's code and its dependencies' install scripts.
 
 name: deploy-pr-app
 
@@ -29,6 +36,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    outputs:
+      url: ${{ steps.link.outputs.url }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -137,6 +146,7 @@ jobs:
               forceUpdate = TRUE, launch.browser = FALSE)'
 
       - name: Post the test-app link on the PR (once)
+        id: link
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -144,8 +154,91 @@ jobs:
           SHINY_APP_NAME: ${{ vars.SHINY_APP_NAME }}
         run: |
           url="https://${SHINY_ACCOUNT}.shinyapps.io/${SHINY_APP_NAME}_PR_${PR_NUMBER}/"
+          echo "url=$url" >> "$GITHUB_OUTPUT"   # for notify-devin-qa
           if ! gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
                --json comments -q '.comments[].body' | grep -qF "$url"; then
             gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
               --body "Test app deployed: $url (banner names this PR; redeployed on every push; purged automatically when the PR closes)"
           fi
+
+  # Wakes the Devin QA Engineer bot, which tests the live app in a browser
+  # and reports on the PR. It runs none of the PR's code (no checkout, no
+  # Action) and is the only job that holds the webhook's URL and secret.
+  # Everything reaches the script as environment variables, never
+  # interpolated into it, and the address, which comes from the job the
+  # PR's code ran in, must be a shinyapps.io app named for this PR.
+  # Nothing here can fail the run: an outage is a warning, and with no
+  # DEVIN_QA_WEBHOOK_URL the step does nothing. A notice for a commit the
+  # PR has already moved past is not sent: that commit's own run sends one.
+  # If that run's deploy then fails, the older app stays up unannounced
+  # until a push that deploys (Devin Review on stanpumpR #1030): the PR has
+  # moved past it, so a test of it would report on code the PR no longer
+  # holds. Only a 2xx answer is delivery. A redirect is not followed,
+  # because curl would send the secret header on to wherever it points.
+  notify-devin-qa:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Tell Devin QA the test app is live
+        continue-on-error: true
+        env:
+          DEVIN_QA_WEBHOOK_URL: ${{ secrets.DEVIN_QA_WEBHOOK_URL }}
+          DEVIN_QA_WEBHOOK_SECRET: ${{ secrets.DEVIN_QA_WEBHOOK_SECRET }}
+          PREVIEW_URL: ${{ needs.deploy.outputs.url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEVIN_QA_WEBHOOK_URL" ]; then
+            echo "DEVIN_QA_WEBHOOK_URL is not set: Devin QA not notified."
+            exit 0
+          fi
+          case "$DEVIN_QA_WEBHOOK_URL" in
+            https://*) ;;
+            *) echo "::warning::DEVIN_QA_WEBHOOK_URL is not https: the secret was not sent."
+               exit 1 ;;
+          esac
+          if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::warning::Unexpected PR number or head SHA: Devin QA not notified."
+            exit 1
+          fi
+          # the same check as stanpumpR's comment-pr, and the app must be this PR's
+          address='^https://[A-Za-z0-9-]+\.shinyapps\.io/[A-Za-z0-9_]+/$'
+          if ! [[ "$PREVIEW_URL" =~ $address && "$PREVIEW_URL" == *"_PR_${PR_NUMBER}/" ]]; then
+            echo "::warning::Unexpected test-app address $(jq -n --arg u "$PREVIEW_URL" '$u'): Devin QA not notified."
+            exit 1
+          fi
+          # Fails open: if the head cannot be read, this commit is announced,
+          # since skipping would lose its only notice when it is the head.
+          # On an API error gh prints the error body to stdout, which must
+          # not be read as a head that moved on.
+          head=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .head.sha 2>/dev/null) || head=""
+          if ! [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::warning::Could not read the PR's head; notifying Devin QA for ${HEAD_SHA:0:7} anyway."
+          elif [ "$head" != "$HEAD_SHA" ]; then
+            echo "The PR has moved on to $head; that commit's run will notify Devin QA."
+            exit 0
+          fi
+          body=$(jq -cn --arg repo "$REPO" --argjson pr "$PR_NUMBER" \
+                        --arg sha "$HEAD_SHA" --arg url "$PREVIEW_URL" \
+                        '{repo: $repo, pr: $pr, sha: $sha, url: $url}')
+          if ! status=$(curl --fail --silent --show-error --max-time 30 \
+                 --header 'Content-Type: application/json' \
+                 --header "X-Webhook-Secret: $DEVIN_QA_WEBHOOK_SECRET" \
+                 --data "$body" --output /dev/null --write-out '%{http_code}' \
+                 "$DEVIN_QA_WEBHOOK_URL"); then
+            echo "::warning::The Devin QA webhook failed: the test app is live, but Devin QA was not told."
+            exit 1
+          fi
+          # --fail passes a 3xx; a redirect is not followed (see above)
+          case "$status" in
+            2??) ;;
+            *) echo "::warning::The Devin QA webhook answered HTTP $status, not 2xx: Devin QA was not told."
+               exit 1 ;;
+          esac
+          echo "Devin QA notified: PR #$PR_NUMBER at ${HEAD_SHA:0:7}, $PREVIEW_URL"
