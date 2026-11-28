@@ -534,7 +534,12 @@ exercised. So:
   production or PR test apps, and do not manually purge PR apps — the
   workflows do all three (the manual recipe below is for emergencies
   only). Secrets: `SHINY_TOKEN`/`SHINY_SECRET` (verified 2026-08-19),
-  vars `SHINY_ACCOUNT`/`SHINY_APP_NAME`.
+  vars `SHINY_ACCOUNT`/`SHINY_APP_NAME`. Since 2026-11-28 a second job
+  of `deploy-pr-app.yaml`, `notify-devin-qa`, wakes the Devin QA
+  Engineer bot once the test app is live; it runs none of the PR's
+  code and alone holds `DEVIN_QA_WEBHOOK_URL`/`DEVIN_QA_WEBHOOK_SECRET`.
+  What that bot reports on a PR is a lead to reproduce before anything
+  changes, not a finding.
 - No Bioconductor-dependent packages (the shinyapps.io image build breaks
   on them — that is why `metap` was replaced by a local `sumz()`).
 - Keep secrets and per-user data out of `outputComments()` logs and out of
