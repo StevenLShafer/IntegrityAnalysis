@@ -298,6 +298,29 @@ and its text, and the text of Shiny's notification panel.
   values stay. Shiny's `shiny:reconnecting` event never fired, so the
   probe's own "reconnecting" text never showed.
 
+## C. Idle timeout
+
+- Build 9 (commit 135eec1, History #10, "3 secs") was pushed at
+  09:12:06 to carry the A4 and D results, before the test started.
+  Nothing is pushed during the test; results are committed locally and
+  pushed after it ends.
+- 09:12:39.07 fresh plain tab connected: build 9, pid 2354, process
+  start 09:12:14Z (server), session start 09:12:43Z (server).
+- 09:12:48 Ping 1 answered by build 9, pid 2354 (server stamp 09:12:52Z).
+  **Last interaction with the page.**
+- The console tab was then closed, so this tab is the probe's only
+  session (another session would keep the process busy).
+- Each check reads, with JavaScript, the client-state line, the
+  logger's entries (which timestamp any `shiny:disconnected` to the
+  millisecond, so the 10-minute spacing loses no precision),
+  `document.wasDiscarded`, and whether the logger still exists (a
+  discarded-and-reloaded tab would have lost it). Nothing is clicked;
+  nothing is sent to the server. The logger also records page
+  visibility and Chrome's `freeze`/`resume` events.
+
+| Check (Grey, UTC) | Client state | Notes |
+|---|---|---|
+
 ## D. Address bar
 
 Chrome's address bar itself cannot be screenshotted by the extension
