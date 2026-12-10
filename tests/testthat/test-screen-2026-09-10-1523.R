@@ -11,7 +11,7 @@
 # d6496e0 (250 rows, two stages: 31.6 s there; 3.9 s on the engine
 # before the shared mapping).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 identicalRows <- function(G) {

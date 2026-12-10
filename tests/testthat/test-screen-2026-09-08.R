@@ -6,7 +6,7 @@
 # as it stood before the fix - the screens' own standard, and the reason
 # three earlier versions of the fail-safe rule shipped broken.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

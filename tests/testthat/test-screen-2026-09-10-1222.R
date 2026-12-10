@@ -11,7 +11,7 @@
 # screen's NUMBER = 100 / N = 7 sheet, F3 through the validator with a
 # long-layout frame - and checked to FAIL on 26133b2.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

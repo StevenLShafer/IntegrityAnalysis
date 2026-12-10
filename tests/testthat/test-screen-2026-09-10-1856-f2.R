@@ -15,7 +15,7 @@
 # - the CSV through .apiReadUpload(), timed - and checked to FAIL on
 # 1810272 by timing (107 s there).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 longLineCsv <- function(KB, line = 2L) {

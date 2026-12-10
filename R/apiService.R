@@ -1375,7 +1375,6 @@ runApiService <- function(port = 8080, host = "0.0.0.0") {
     library(openxlsx)
     library(Rfast)
     library(foreach)
-    library(MBESS)
     library(dqrng)
   }))
   if (length(.apiTokens()) == 0)

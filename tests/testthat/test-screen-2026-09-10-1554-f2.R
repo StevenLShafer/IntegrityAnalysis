@@ -12,7 +12,7 @@
 # 'argument "b" is missing, with no default', three raised 'unused
 # argument'; two read. Present since the API's first commit (99b25b5).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 wideWorkbook <- function(d) {

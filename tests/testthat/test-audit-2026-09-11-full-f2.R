@@ -20,7 +20,7 @@
 # /analyze requests are in test-api-service.R) - and checked to FAIL on
 # 6db32ee (one trial, 0.005275).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # the auditor's fixture: two blocks, ids of 200 common bytes plus one

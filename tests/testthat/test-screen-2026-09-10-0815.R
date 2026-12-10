@@ -19,7 +19,7 @@
 # report's own path - a JATS document through parseBaselineTableJats() -
 # and every assertion was checked to FAIL on 24a8177.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 peak <- function(expr) {

@@ -8,7 +8,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Opus 5), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 runRow <- function(D, m = 1000, seed = 7) {

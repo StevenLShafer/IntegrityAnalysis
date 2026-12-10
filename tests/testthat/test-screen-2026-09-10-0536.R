@@ -21,7 +21,7 @@
 # PROVENANCE: written by Claude Code (model Claude Opus 5), 2026-09-10.
 # Every assertion was checked to FAIL on 1b7f626.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 peak <- function(expr) {

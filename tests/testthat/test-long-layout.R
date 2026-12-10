@@ -5,7 +5,7 @@
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-05,
 # with .iaLongToWide() in R/app_globals.R.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 vd <- function(d) shiny::isolate(validateData(d))
 runP <- function(v, m = 10000) {

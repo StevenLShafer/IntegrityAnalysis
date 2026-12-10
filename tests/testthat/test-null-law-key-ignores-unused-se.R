@@ -14,7 +14,7 @@
 # (0.01073, simultaneous 95% bounds 0.01058-0.01088), not against the fix. #
 ############################################################################
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 fixture <- function(withSE, name) {

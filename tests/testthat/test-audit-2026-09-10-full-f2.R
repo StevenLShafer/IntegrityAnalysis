@@ -13,7 +13,7 @@
 # (its own run was over HTTP; the handler tests below evaluate the same
 # /analyze function on the same bytes) - and checked to FAIL on 0ba8598.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

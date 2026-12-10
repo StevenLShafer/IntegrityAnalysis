@@ -10,7 +10,7 @@
 # handler of inst/api/plumber.R handed a raw file part - and checked to
 # FAIL on 4b6983f, where the issues array came back empty.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

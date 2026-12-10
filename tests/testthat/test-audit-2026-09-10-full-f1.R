@@ -18,7 +18,7 @@
 # final stage is a binomial count, so it must land inside that value's
 # 99.9% Clopper-Pearson interval. Checked to FAIL on 0ba8598.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 
