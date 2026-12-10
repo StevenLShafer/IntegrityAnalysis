@@ -56,3 +56,46 @@ original is quoted where it matters.
 - Results commits are pushed together with the PROBE_BUILD bumps, never
   alone: with "Automatically publish on push" ON, any push to this branch
   is a redeploy, and a docs-only push would be an unplanned one.
+
+### Second publish (the fix) succeeded, by itself, from the push
+
+- Push of 516d8a5 finished 08:32:26Z. History #2, "Created by: Automatic
+  publish", start 08:32:32Z ("Your publish request ... is now being
+  processed."), "Duration 4 secs", "Successfully published". Log: "Connect
+  Cloud is providing all 32 required R packages" (including digest@0.6.39;
+  nothing compiled), "Worker process started" 08:32:35Z. The probe reports
+  process start 08:32:36Z. **Push to running app: about 10 s.**
+- History shows Memory 4GB, 1 CPU, Ubuntu 22.04, R 4.5.3, "Python
+  version 3.11" (shown for an R app too).
+- Renamed from "IntegrityAnalysis" to `session-probe` with the pencil
+  beside the title (08:33Z).
+
+### URLs and framing
+
+- Direct app URL: `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/`
+  (Public access is Disabled; it opened without a sign-in prompt in
+  Steve's signed-in Chrome.)
+- Console URL: `https://connect.posit.cloud/stevenlshafer/content/01a25f12-18ca-b276-81b2-3ce9f3c5615a`
+- In the console the probe's page-URL line reads the direct URL and
+  "(top window: NO, in a frame)". In its own tab: "(top window: yes)".
+- Both the console frame and the direct tab were served by the same
+  process (build 1, pid 1177): one R process, several sessions.
+- Clock offset: the server's timestamps run about 2.5-3 s ahead of
+  Grey's (ping stamped 08:34:04Z by the server, read in the browser at
+  08:34:01.5Z). Times below are Grey's unless labelled "server".
+
+### Method for A and B
+
+- The probe tab is never reloaded. Its state is read with JavaScript
+  (`#client_state`, `#server_info`, `#ping_out`), which does not talk to
+  the server. Ping is a real click on "Ping server".
+- In each probe tab a client-side logger (in that browser tab only; the
+  app is not changed) timestamps Shiny's `shiny:connected`,
+  `shiny:disconnected`, `shiny:reconnecting` and
+  `shiny:sessioninitialized` events, every change of the client-state
+  line, any element with an id added to the page (Shiny's and Connect's
+  disconnect/reconnect overlays), and tab visibility changes. The
+  transport is Connect's multiplexed SockJS channel
+  (`PromisedConnection` over `MultiplexClientChannel`), not a bare
+  WebSocket, so close codes are not captured.
+- Shiny client version 1.15.0.
