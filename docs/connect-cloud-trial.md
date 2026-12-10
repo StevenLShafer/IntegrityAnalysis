@@ -219,3 +219,30 @@ library (same manifest) is measured by Experiment 2's first run.
 
 **Run 1 result: could not determine.** Neither auto-publish on push nor
 a manual Republish produced a new deployment within ~20 minutes.
+
+**What the 04:24 disconnect was: an app crash, not Connect Cloud.**
+Steve's separate app tab showed "Disconnected from the server. Reload"
+after he edited the grid and clicked Apply Edits & Revalidate. The
+console Logs panel (times −10:00) shows:
+
+```
+17:53:35  Acquired a SockJS connection ...          (03:53:35Z, Steve's first visit)
+18:14:16  Client connection closed / Shiny connection closed   (04:14:16Z: the Republish click navigating the console tab)
+18:24:42  Warning: Error in .rowNamesDF<-: invalid 'row.names' length
+            100: rhandsontable::hot_to_r
+             98: <observer:observeEvent(input$applyEdits)>
+18:24:42  Shiny connection closed / Client connection closed
+```
+
+So: an unhandled R error in the `applyEdits` observer
+(`R/app_server.R`, `hot_to_r()` on the edited grid) ended the session
+(04:24:42Z). This is an IntegrityAnalysis bug that would do the same on
+shinyapps.io; it is outside this trial and is recorded for a separate
+fix. The log also confirms that **no build started** after the push or
+the Republish click: there is no build output after the first publish,
+and the original worker (PID 3873, started 03:45:15Z) was still the one
+serving.
+
+Two further notes for later: the 04:14:16 line pins the Republish click
+to the second; and the app process stayed up through the crash (the
+error closes the one session, not the worker).
