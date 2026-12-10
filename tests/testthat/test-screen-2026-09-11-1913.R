@@ -17,7 +17,7 @@
 # through .apiReadUpload and checked to stall on 739ed34 (85 s x3) and
 # refuse in milliseconds here.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # a workbook whose xl/workbook.xml is `bytes` of the quadratic body, plus

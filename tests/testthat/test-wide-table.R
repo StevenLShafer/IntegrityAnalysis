@@ -8,7 +8,7 @@
 # comparison helpers live in helper-baselineTable.R.
 suppressWarnings(suppressPackageStartupMessages({
   library(shiny); library(openxlsx); library(Rfast)
-  library(foreach); library(MBESS); library(dqrng)
+  library(foreach); library(dqrng)
 }))
 
 stage <- function(src) {

@@ -9,7 +9,7 @@
 # its own derivation; the correct coefficient is 2(Q1+Q3-2m)/ln3.
 
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

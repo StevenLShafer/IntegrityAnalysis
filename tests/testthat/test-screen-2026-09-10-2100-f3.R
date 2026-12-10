@@ -13,7 +13,7 @@
 # the multibyte label through .apiReadUpload() - and checked to FAIL on
 # 7fd6545 (8,000-byte labels there).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that(".ppClip() clips to bytes, and never leaves a split multibyte character (screen 2100 F3)", {

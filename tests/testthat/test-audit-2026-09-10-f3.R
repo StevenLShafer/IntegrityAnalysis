@@ -13,7 +13,7 @@
 # subprocess. Testing reviewFlags() alone would miss it, as the report
 # says. Checked to FAIL on 42bb219: blank Summary NOTE, no ASA row.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

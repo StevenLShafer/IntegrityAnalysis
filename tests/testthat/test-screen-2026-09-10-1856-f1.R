@@ -14,7 +14,7 @@
 # .apiReadUpload(), timed - and checked to FAIL on 1810272 by timing
 # (20 x 20 cells of 100 tokens: about 34 s there, admitted).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 tokenCellsCsv <- function(R, A, T) {

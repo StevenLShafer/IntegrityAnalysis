@@ -11,7 +11,7 @@
 # directly - and checked to FAIL on 68f1ed5 (validateData FAIL = FALSE
 # with the second N as a Misc column N.1; the API past validation).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 dupLongCsv <- function() {

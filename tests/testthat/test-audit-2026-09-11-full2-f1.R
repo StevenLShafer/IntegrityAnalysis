@@ -26,7 +26,7 @@
 # judged against the auditor's same-draw common-law values and checked to
 # FAIL on 7c6583f (0.008575 and 0.01074).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 contFixture <- function(J = 5L, apart = 3L) {

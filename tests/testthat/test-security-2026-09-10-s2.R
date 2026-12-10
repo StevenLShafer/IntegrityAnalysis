@@ -11,7 +11,7 @@
 # converter, the validator and the API's analysis. Checked to FAIL on
 # d6496e0.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 cannedResponse <- function(levels) {

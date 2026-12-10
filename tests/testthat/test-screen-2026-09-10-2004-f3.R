@@ -13,7 +13,7 @@
 # .apiReadUpload() - and checked to FAIL on 28d7ee1 (499 lines of 10 KB
 # there; the template 4.9 MB).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 longLabelCsv <- function(LKB, A = 499L) {

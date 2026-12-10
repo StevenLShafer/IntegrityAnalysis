@@ -1,7 +1,7 @@
 # The adaptive staged Monte Carlo and confidence-bounded reporting
 # (Steve's decision, 2026-08-17; scheme described in docs/statistics.md).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

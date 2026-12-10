@@ -4,7 +4,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 quiet <- function(expr) { utils::capture.output(r <- suppressMessages(expr)); r }
 runP <- function(d, m = 1000, seed = 5) {

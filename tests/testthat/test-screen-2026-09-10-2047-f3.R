@@ -13,7 +13,7 @@
 # parseWideTable() and .apiReadUpload() - and checked to FAIL on b1c1dea
 # (a skip text of 600 KB per row there; 12.7 s and 1.3 GB for the sheet).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 totalColumnsXlsx <- function(rows, K, cell, usable = TRUE) {

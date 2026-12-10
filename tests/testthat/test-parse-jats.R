@@ -5,7 +5,7 @@
 # and silent column drift would follow; and the SECURITY pair, because
 # XML can attack a parser in ways a PDF cannot.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

@@ -17,7 +17,7 @@
 # 10 MB) and pass here; a genuine large-cell xlsx exercises the same path
 # through .apiReadUpload().
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # the taken labels for a long id X: its plain spelling and its counter

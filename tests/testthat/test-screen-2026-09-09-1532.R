@@ -24,7 +24,7 @@
 # PROVENANCE: written by Claude Code (model Claude Opus 5), 2026-09-09.
 # Every assertion was checked to FAIL on ca8433c.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 br <- function(pct, N) list(lo = ceiling((pct - 0.5) / 100 * N),
