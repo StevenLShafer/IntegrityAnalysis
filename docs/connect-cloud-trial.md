@@ -60,3 +60,42 @@ Remote Control is not available from a cloud session, so the channel
 back to stanpumpR remains this file, as the brief says.
 
 No experiment has been run yet.
+
+### 2026-12-10: Publishing route chosen: git-backed
+
+Steve chose **git-backed publishing**. He creates the content in the
+Connect Cloud web UI from this repository, on branch
+`connect-cloud-trial`, with automatic republish on push. This session
+triggers each redeploy by pushing a trivial commit. Later the same day
+Steve allowed `connect.posit.cloud` in this session's network, and it
+now answers (HTTP 200). `api.connect.posit.cloud` is still refused, and
+the session holds no Posit key, so this session still cannot see the
+publish log or the content's state. Those observations come from Steve
+or from the Connect Cloud UI.
+
+Docs could not be consulted from here (`docs.posit.co` is refused by the
+same proxy). The setup below assumes that a git-backed R app needs a
+`manifest.json`. If the UI asks for something else, that is a finding.
+
+What was added to the branch (trial only, nothing on `main`):
+
+- `connect-cloud/app.R`: the shim, `IntegrityAnalysis::run_app()`, with
+  an orange `testNote` banner ("Connect Cloud trial copy - not
+  production") and a `# trial-marker N` comment line. Bumping that line
+  is the trivial change used to force a redeploy.
+- `connect-cloud/manifest.json`: written by `rsconnect::writeManifest()`
+  on a GitHub runner, using the same recipe as
+  `deploy-production.yaml`. That means R 4.5.3, the library restored
+  from `renv.lock`, and the package installed from GitHub so the
+  manifest records it as `RemoteType: github`.
+- `.github/workflows/connect-cloud-manifest.yaml`: the workflow that
+  writes that manifest and commits it back. It runs only when the
+  workflow itself or `connect-cloud/REGENERATE` changes, so trial-marker
+  pushes do not regenerate it. It is to be removed before any merge.
+- `.Rbuildignore`: `^connect-cloud$`, so the package build ignores the
+  folder.
+
+**Settings for Steve in Connect Cloud:** repository
+`StevenLShafer/IntegrityAnalysis`, branch `connect-cloud-trial`,
+primary file `connect-cloud/app.R`, and automatic publishing on push
+turned on.

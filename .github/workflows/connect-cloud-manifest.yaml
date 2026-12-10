@@ -1,0 +1,87 @@
+# connect-cloud-manifest.yaml - TRIAL ONLY (branch connect-cloud-trial,
+# docs/connect-cloud-trial.md). Generates connect-cloud/manifest.json for
+# Posit Connect Cloud's git-backed publishing, using the same recipe as
+# deploy-production.yaml: R 4.5.3, library restored from renv.lock, the
+# package installed FROM GITHUB at the pushed commit so the manifest
+# records a GitHub source, and the one-file shim staged away from
+# renv.lock. Commits the manifest back to the branch (a GITHUB_TOKEN push
+# starts no further workflow). Runs only when this file or
+# connect-cloud/REGENERATE changes, so trivial deploy triggers (the
+# trial-marker line in connect-cloud/app.R) do not regenerate it.
+# Remove before this branch is merged.
+
+name: connect-cloud-manifest
+
+on:
+  push:
+    branches: [connect-cloud-trial]
+    paths:
+      - .github/workflows/connect-cloud-manifest.yaml
+      - connect-cloud/REGENERATE
+
+permissions:
+  contents: write
+
+concurrency:
+  group: connect-cloud-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.3'
+          use-public-rspm: true
+
+      - name: System libraries (ubuntu)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            libpoppler-cpp-dev libcurl4-openssl-dev libssl-dev \
+            libxml2-dev libfontconfig1-dev libfreetype6-dev \
+            libharfbuzz-dev libfribidi-dev libpng-dev libjpeg-dev \
+            libtiff5-dev libcairo2-dev libtesseract-dev libleptonica-dev tesseract-ocr-eng
+
+      - uses: r-lib/actions/setup-renv@v2
+
+      - name: Rebuild Rfast from source (as in deploy-production)
+        run: |
+          Rscript -e 'options(pkgType = "source");
+                      renv::install("Rfast@2.1.5.2", rebuild = TRUE, prompt = FALSE)'
+
+      - name: Tooling (floating)
+        run: |
+          Rscript -e 'install.packages(c("rsconnect", "remotes"));
+            stopifnot(requireNamespace("rsconnect"), requireNamespace("remotes"))'
+
+      - name: Install the package from GitHub and write the manifest
+        run: |
+          Rscript -e '
+            remotes::install_github("StevenLShafer/IntegrityAnalysis",
+                                    ref = Sys.getenv("GITHUB_SHA"),
+                                    upgrade = "never", force = TRUE)
+            stage <- file.path(tempdir(), "cc-stage")
+            dir.create(stage)
+            file.copy("connect-cloud/app.R", stage)
+            rsconnect::writeManifest(appDir = stage, appFiles = "app.R")
+            file.copy(file.path(stage, "manifest.json"),
+                      "connect-cloud/manifest.json", overwrite = TRUE)
+            m <- jsonlite::read_json("connect-cloud/manifest.json")
+            cat("R", m$platform, "-", length(m$packages), "packages\n")
+            print(m$packages$IntegrityAnalysis$description[
+              c("Version", "RemoteType", "RemoteRepo", "RemoteSha")])'
+
+      - name: Commit the manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add connect-cloud/manifest.json
+          git diff --cached --quiet || git commit -m "connect-cloud: regenerate manifest.json for ${GITHUB_SHA::7}"
+          git push
