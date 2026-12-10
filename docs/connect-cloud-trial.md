@@ -99,3 +99,18 @@ What was added to the branch (trial only, nothing on `main`):
 `StevenLShafer/IntegrityAnalysis`, branch `connect-cloud-trial`,
 primary file `connect-cloud/app.R`, and automatic publishing on push
 turned on.
+
+### 2026-12-10: manifest.json generated
+
+Workflow run 48462550010 (`connect-cloud-manifest`) succeeded, 2026-12-10T03:12:27Z to 2026-12-10T03:14:10Z
+UTC. It committed `connect-cloud/manifest.json` as 46460ae. Contents:
+R 4.5.3, appmode `shiny`, 117 packages, about 343 KB.
+IntegrityAnalysis 0.2.0 is recorded as `RemoteType: github`,
+`StevenLShafer/IntegrityAnalysis` at 652059c. The repository is
+public, so Connect Cloud should not need a GitHub token to install it.
+Whether Connect Cloud actually installs a GitHub-sourced package is
+part of Experiment 1.
+
+Steve has not created the Connect Cloud content yet. This session cannot
+create it: it has no browser tools and no Posit credential, and the
+Connect Cloud API host is refused. Steve creates it in the web UI.
