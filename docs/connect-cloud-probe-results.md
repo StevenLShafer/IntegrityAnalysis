@@ -173,6 +173,28 @@ original is quoted where it matters.
 - Push to new build live: about 10 s (publish logged 2-6 s after the
   push returned, then 3-5 s to "Successfully published").
 
+### Run A4 (extra; build 7 -> 8, commit 389e3c7)
+
+Not in the handoff: one more plain (no `?reconnect=1`) run with the
+B2/B3 logger, to record exactly what a user without allowReconnect sees.
+No 5-minute Ping.
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 09:09:54.67 | Fresh plain tab connected: build 7, pid 2060, allowReconnect FALSE |
+| 09:10:04 | Ping 1 answered by build 7, pid 2060 (server stamp 09:10:07Z) |
+| 09:10:08.9 -> 09:10:12.5 | `git push` of 389e3c7 |
+| 09:10:17.23 | **Connect's dialog shown: "Attempting to reconnect..."** |
+| 09:10:17.95 | `shiny:disconnected`; "DISCONNECTED 2026-12-10T09:10:17.945Z"; grey overlay; Connect's dialog **"Disconnected from the server. Reload"**, and it stays; **no** Shiny notification |
+| 09:10:18 (server) | History #9 request processed; "Worker process started" 09:10:20, "Process ID: 2207"; Duration "3 secs" |
+| 09:10:42 | Ping in the old tab: **no answer** |
+
+- So in A as well as B, Connect's own transport first tries to
+  reconnect ("Attempting to reconnect...", about 0.7 s). Without
+  allowReconnect, Shiny then gives up for good: grey page, "Disconnected
+  from the server." and a "Reload" link bottom left. With
+  allowReconnect (B), Shiny retries and lands on the new process.
+
 ## B. Redeploy vs a live session opened with `?reconnect=1`
 
 ### Run B1 (build 4 -> 5, commit 3711940)
@@ -261,3 +283,39 @@ and its text, and the text of Shiny's notification panel.
   un-greyed, on build 7.
 - Same as B1 and B2: 2.6 s disconnect -> connected, 3.5 s from Connect's
   first message to the notification going away; new server session.
+
+### B, all three runs
+
+- 3 of 3: the `?reconnect=1` tab was cut when the new worker started,
+  showed the grey overlay and "Attempting to reconnect in 1s / Try now"
+  (with Connect's "Disconnected from the server. Reload" visible for
+  about 1.5 s of it), and reconnected by itself 2.3-2.6 s after the
+  drop, to the **new build in the new process**. Pings right after the
+  deploy and 5 minutes later were answered by the new build and pid.
+- It is a new server session each time (new session start, server
+  state reset). Anything the app keeps in the server session (uploaded
+  data, results) would be gone, while the browser page and its input
+  values stay. Shiny's `shiny:reconnecting` event never fired, so the
+  probe's own "reconnecting" text never showed.
+
+## D. Address bar
+
+Chrome's address bar itself cannot be screenshotted by the extension
+(its screenshots are the page only). The "address bar" column is the
+tab URL as Chrome reports it (tabs API), which is what the address bar
+holds.
+
+| Where | Before click | After "Push ?trial=1" (address bar) | Probe's page-URL line after the click |
+|---|---|---|---|
+| Direct app tab, 09:11:03 | `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/` | `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/?trial=1` | `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/?trial=1 (top window: yes)` |
+| Console page, 09:11:20 | `https://connect.posit.cloud/stevenlshafer/content/01a25f12-18ca-b276-81b2-3ce9f3c5615a` | `https://connect.posit.cloud/stevenlshafer/content/01a25f12-18ca-b276-81b2-3ce9f3c5615a` (unchanged) | `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/?trial=1 (top window: NO, in a frame)` |
+
+- In its own tab the address bar shows the app's own URL (the
+  `<content id>.share.connect.posit.cloud` host, not a custom domain),
+  and `updateQueryString(mode = "push")` updates it, without a reload
+  (session stayed connected, history length grew).
+- Inside the console the app is an iframe (the console page has 2
+  iframes; the probe's is at the share URL). The query string changes
+  only inside the frame; the address bar keeps the console URL, so a
+  bookmark or a copied link from the console never carries the app's
+  state.
