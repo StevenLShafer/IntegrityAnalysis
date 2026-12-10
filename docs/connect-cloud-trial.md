@@ -353,3 +353,9 @@ within about a minute, so there is no warm cache between deployments.
   the tab is left idle, which doubles as the start of the idle-timeout
   test (experiment 3). To confirm: whether the PDF load happened after
   #8 went live (≈06:52Z) and was processed by the server.
+- 06:55:00Z: Steve: "Loaded the PDF after #8 went live, it processed fine."
+  **Run 2 result: the session was not dropped.** A tab opened before #8
+  went live, never reloaded, uploaded and processed a PDF afterwards.
+  Could not determine whether that session was served by the old
+  instance (kept running until the session ends) or moved to the new
+  one: both versions show the same banner and behave the same.
