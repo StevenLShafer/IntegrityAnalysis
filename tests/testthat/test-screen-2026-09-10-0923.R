@@ -19,7 +19,7 @@
 # through parseBaselineTableJats(); every assertion was checked to FAIL
 # on 8c54644.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that("a header arm size near the integer limit does not sink the document", {

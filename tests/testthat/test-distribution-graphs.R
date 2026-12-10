@@ -4,7 +4,7 @@
 # PROVENANCE: written by Claude Code (model Claude Opus 5), 2026-08-20.
 suppressWarnings(suppressPackageStartupMessages({
   library(shiny); library(openxlsx); library(Rfast); library(foreach)
-  library(MBESS); library(dqrng)
+  library(dqrng)
 }))
 
 twoTrials <- function() {

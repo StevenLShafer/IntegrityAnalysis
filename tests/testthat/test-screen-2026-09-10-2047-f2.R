@@ -15,7 +15,7 @@
 # names - the workbook through .apiReadUpload() - and checked to FAIL on
 # b1c1dea (read, 5,000 rows, a 150 MB templateCsv).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 templateXlsx <- function(rows, cell, cols = 1L) {

@@ -5,7 +5,7 @@
 # with writeResultsWorkbook() in R/baselineTable.R.
 suppressWarnings(suppressPackageStartupMessages({
   library(shiny); library(openxlsx); library(Rfast); library(foreach)
-  library(MBESS); library(dqrng)
+  library(dqrng)
 }))
 
 test_that("the results download carries all four tabs, correctly filled", {

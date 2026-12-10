@@ -6,7 +6,7 @@
 # multitest into the permanent suite.
 suppressWarnings(suppressPackageStartupMessages({
   library(shiny); library(openxlsx); library(Rfast)
-  library(foreach); library(MBESS); library(dqrng)
+  library(foreach); library(dqrng)
 }))
 
 stageCopy <- function(src) {

@@ -52,7 +52,7 @@
 # those whose SD is printed to one significant figure (a printed "1" is
 # [0.5, 1.5)). The categorical and median pins do not touch the SD.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

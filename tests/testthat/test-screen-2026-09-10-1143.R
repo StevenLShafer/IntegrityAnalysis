@@ -13,7 +13,7 @@
 # workbook writer - and checked to FAIL on a3fe636 (6.25 million cells,
 # 28 s, an 18.8 MB journal CSV in the response).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

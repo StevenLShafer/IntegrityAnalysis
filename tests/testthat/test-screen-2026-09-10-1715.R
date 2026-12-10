@@ -19,7 +19,7 @@
 # rows 0.2 s, 4,000 rows 10 s, 3,333 blocks 18 s (admitted), 6,666
 # blocks 26 s (refused). The bounds below leave room for a slower runner.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 identicalRowsCsv <- function(N) {

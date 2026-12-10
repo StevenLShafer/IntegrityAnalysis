@@ -6,7 +6,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 # NB: no global options() here. A file-level options(ECHO_OUTPUT_COMMENTS = NA)
 # silenced outputComments() for every test file that ran after this one in

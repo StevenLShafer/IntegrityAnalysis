@@ -10,7 +10,7 @@
 ############################################################################
 suppressWarnings(suppressPackageStartupMessages({
   library(shiny); library(openxlsx); library(Rfast)
-  library(foreach); library(MBESS); library(dqrng)
+  library(foreach); library(dqrng)
 }))
 
 test_that("a grid cell over the cell limit is refused by Apply Edits, and one at the limit is not", {

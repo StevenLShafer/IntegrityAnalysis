@@ -33,7 +33,7 @@
 ############################################################################
 
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 fujii11375852Fixture <- function() {

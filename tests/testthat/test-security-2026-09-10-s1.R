@@ -8,7 +8,7 @@
 # actual /analyze and /parse handlers on the audit's fixture, then the
 # returned template POSTed back. Checked to FAIL on d6496e0.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 handlers <- local({
   plumberFile <- system.file("api", "plumber.R", package = "IntegrityAnalysis")

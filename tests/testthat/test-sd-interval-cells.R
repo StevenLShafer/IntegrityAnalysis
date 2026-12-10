@@ -7,7 +7,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that("a supplied precision is kept when another arm's is blank; the blank is inferred", {
