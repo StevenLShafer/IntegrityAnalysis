@@ -318,8 +318,66 @@ and its text, and the text of Shiny's notification panel.
   nothing is sent to the server. The logger also records page
   visibility and Chrome's `freeze`/`resume` events.
 
+### Run C1: lost to the browser, not to the server
+
+- At the first 10-minute check (09:22:4x) Claude in Chrome reported that
+  this session's tab group "no longer exists. Its tabs were closed or
+  moved out of the group, and a moved tab may still be open." The idle
+  tab could no longer be read. Whether it was still open and connected:
+  **could not determine** (it was not closed by this session; Steve was
+  asleep). C1 tells nothing about the idle timeout.
+
+### Run C2
+
+- A new tab group was created with a blank anchor tab kept in it, so the
+  probe is never the group's only tab, and an early check at 2 minutes
+  was added to catch a repeat.
+- 09:23:28.76 fresh plain tab connected: build 9, **pid 2354, process
+  start 09:12:14Z** (server), session start 09:23:33Z (server). The
+  process had stayed up through the 11 minutes since C1 began.
+- 09:23:38.6 Ping 1 answered by build 9, pid 2354 (server stamp
+  09:23:41Z). **Last interaction with the page.**
+- If C1's tab is still open outside the group, it is a second idle
+  session on the same process. Both are idle, so neither keeps the other
+  "active"; it is noted in case the process-level behaviour depends on
+  the number of open connections.
+
 | Check (Grey, UTC) | Client state | Notes |
 |---|---|---|
+| 09:25:42 (+2 min) | connected 2026-12-10T09:23:28.762Z | logger present, not discarded; no disconnect events. Tab went "hidden" at 09:23:58 (background) until each read |
+| 09:33:48 (+10 min) | connected 2026-12-10T09:23:28.762Z | no disconnect events |
+| 09:43:53 (+20 min) | connected 2026-12-10T09:23:28.762Z | no disconnect events |
+| 09:53:56 (+30 min) | connected 2026-12-10T09:23:28.762Z | no disconnect events |
+| 10:03:59 (+40 min) | connected 2026-12-10T09:23:28.762Z | no disconnect events |
+| 10:14:02 (+50 min) | connected 2026-12-10T09:23:28.762Z | no disconnect events |
+| 10:24:07 (+60 min) | **DISCONNECTED 2026-12-10T10:23:40.167Z** | logger: `shiny:disconnected` 10:23:40.167, grey overlay, Connect's "Disconnected from the server. Reload" (displayed); no reconnect; logger present and tab not discarded, so this is the server's doing, not the browser's |
+
+- **C2 result: the idle session was cut 60 min 1.6 s after the last
+  interaction** (Ping 09:23:38.6 -> drop 10:23:40.2; 60 min 11 s after
+  connecting).
+- The process was not stopped: a fresh tab at 10:24:29 got the same
+  **pid 2354, process start 09:12:14Z**. The timeout cuts the idle
+  session, not the R process.
+- Whether Connect showed "Attempting to reconnect..." first: could not
+  determine (the tab was in the background, where Chrome throttles the
+  logger's 500 ms sampler to about once a minute; the event-driven
+  entries above are not throttled).
+
+### Runs C3 and C4: per-session or per-process timer?
+
+C3 is a fresh tab touched once. C4 is a second fresh tab opened 20 min
+later and touched once; C3 is not touched again. If the timeout counts
+from each session's own last input, C3 drops about 60 min after its
+Ping and C4 about 20 min after that. If it counts from the last activity
+anywhere on the process, C4's Ping restarts C3's clock and both drop
+together, about 60 min after C4's Ping.
+
+- C3: 10:24:29.68 connected, build 9, pid 2354, session start
+  10:24:33Z (server); 10:24:38.5 Ping 1 answered (server stamp
+  10:24:41Z). **C3's last interaction.**
+
+| Check (Grey, UTC) | C3 state | C4 state | Notes |
+|---|---|---|---|
 
 ## D. Address bar
 
