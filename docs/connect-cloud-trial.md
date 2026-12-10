@@ -114,3 +114,44 @@ part of Experiment 1.
 Steve has not created the Connect Cloud content yet. This session cannot
 create it: it has no browser tools and no Posit credential, and the
 Connect Cloud API host is refused. Steve creates it in the web UI.
+
+### 2026-12-10: first publish started; side effect on the shinyapps.io PR app
+
+**Connect Cloud, first publish.** Steve's form: framework Shiny, From
+GitHub, repository `StevenLShafer/IntegrityAnalysis`, branch
+`connect-cloud-trial`, primary file `connect-cloud/app.R`,
+"Automatically publish on push" ON (Connect Cloud's own description: "we
+will automatically republish this content when you push to your
+branch"). Organization access and public access were both left Disabled.
+Content URL in the console:
+`connect.posit.cloud/stevenlshafer/content/01a25df6-9ff7-47f4-6a08-e26ce146f9e2`.
+Progress shows three steps: Retrieving code → Installing dependencies →
+Publishing. Steve's screenshot showed step 1 done and step 2 running,
+with log lines at 2026-12-09T17:20:29-10:00 (03:20:29 UTC) from compiling
+RcppEigen headers under `/cloud/lib/x86_64-pc-linux-gnu-library/4.5/`.
+So Connect Cloud accepted the subfolder primary file and the manifest,
+and it compiles at least some packages from source on a first install.
+Steve reported it was still installing dependencies some minutes later.
+Completion time: pending.
+
+**Consequence for the experiments:** with auto-publish on, *every* push
+to this branch republishes, including pushes of this file. So this file
+is pushed only together with a deliberate trial-marker change, at a
+time recorded here.
+
+**Side effect, not Connect Cloud:** each push to this PR also starts
+the repository's `deploy-pr-app` workflow, which deploys
+`IntegrityAnalysis_PR_500` to shinyapps.io. After four pushes within a
+few minutes, run 48462811306 (commit 30d8f2d) was refused with
+"another deploy ... in progress. This is most likely a transient error"
+on every attempt from 03:16 to 03:28 UTC, including its one re-run.
+The stanpumpR session checked: no stanpumpR deploy was running then (its
+last production deploy ran 02:21:28–02:29:44 UTC), and stanpumpR's PR
+previews use a separate shinyapps.io account. It reports, from
+stanpumpR's own workflow notes, that shinyapps.io serializes deploys
+**per application** (HTTP 409). That contradicts the "per ACCOUNT" note
+in this repo's `deploy-production.yaml`; this trial did not settle
+which is right. The likely cause is `deploy-pr-app.yaml`'s
+`cancel-in-progress: true`: GitHub cancelled the earlier runs
+mid-upload, which may have left a deploy task open on app 18621507. Not
+verified; the shinyapps.io account was not inspected.
