@@ -364,7 +364,9 @@ within about a minute, so there is no warm cache between deployments.
   *start* time, not when it went live. #7 (3064259) was never deployed.
   **#8 duration, estimated:** started 06:39Z, reported live by ~06:52Z,
   so **about 13 min or less** with the 89-package manifest, against
-  ~25 min with OpenMx. Exact figure to be read from #8's detail page.
+  ~25 min with OpenMx. **Exact: 10 min 21 s** (read from the History
+  page by the Claude in Chrome assistant watching the tab), so live
+  ≈06:49:21Z.
 
 ### Idle timeout (experiment 3): lower bound
 
