@@ -341,3 +341,8 @@ redeploy without OpenMx.
 Redeploy durations with the 117-package manifest (OpenMx compiled each
 time): #1 25 min 41 s, #2 25 min 6 s, #5 24 min 39 s, #6 25 min 30 s. Consistent to
 within about a minute, so there is no warm cache between deployments.
+
+### Redeploy run 2 (deployment #8, 89-package manifest)
+
+- 06:51:24Z: Steve reports the app open in its own tab, watching for #8 to
+  go live. #8 started 06:39Z (commit 1d661d4).
