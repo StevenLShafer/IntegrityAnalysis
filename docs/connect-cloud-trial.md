@@ -155,3 +155,39 @@ which is right. The likely cause is `deploy-pr-app.yaml`'s
 `cancel-in-progress: true`: GitHub cancelled the earlier runs
 mid-upload, which may have left a deploy task open on app 18621507. Not
 verified; the shinyapps.io account was not inspected.
+
+### 2026-12-10: first publish completed in about 26 minutes
+
+The full build log is 55 MB, too large for the Drive connector (10 MB
+limit). Steve extracted about 690 lines with a PowerShell filter: the
+first 30 lines, up to 600 key lines, and the last 60. What follows comes
+from that extract; the middle of the install is not visible in it.
+
+- **03:19:35Z** publish request `64a91c0c-…` accepted. Connect Cloud
+  clones the branch at the pushed head (30d8f2d).
+- **03:19:37Z** "renv environments are not activated in Connect Cloud.
+  renv/activate.R has been truncated to avoid accidental usage." So the
+  root `.Rprofile`/renv auto-activation is neutralised. Dependencies
+  come from `manifest.json`, not `renv.lock`.
+- **03:19:40Z** "Connect Cloud is providing the following 108 R
+  packages" (prebuilt, at the manifest's versions). The rest of the
+  manifest's 117 are compiled from source. The extract shows gdtools,
+  tesseract, rpf, RcppParallel and OpenMx, and IntegrityAnalysis itself
+  is fetched from GitHub at the manifest's RemoteSha (652059c). So a
+  GitHub-sourced package installs fine from a public repo. Compiler
+  stderr is logged as `[ERROR]`; that is noise, not failure (e.g.
+  OpenMx's ignored `cp *.gcno` "Error 1").
+- **03:45:14Z** "Installed OpenMx", the last package and the long pole
+  (its compilation runs to 03:44:47).
+- **03:45:15Z** runtime: Connect 2026.11.1, R 4.5.3, shiny 1.13.0,
+  httpuv 1.6.17, working directory `/cloud/project/connect-cloud`, user
+  `connect`.
+- **03:45:16Z** "Listening on http://127.0.0.1:41231". The app is
+  serving.
+- **03:45:44Z** first client connection closed; **03:53:35Z** a new
+  SockJS connection (Steve opening the app).
+
+**First publish, request to serving: 25 min 41 s**, almost all of it
+compiling the packages Connect Cloud does not provide prebuilt. No
+memory, time or size limit was hit. Whether a redeploy reuses the built
+library (same manifest) is measured by Experiment 2's first run.
