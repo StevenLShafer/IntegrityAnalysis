@@ -378,6 +378,13 @@ together, about 60 min after C4's Ping.
 
 | Check (Grey, UTC) | C3 state | C4 state | Notes |
 |---|---|---|---|
+| 10:34:49 (C3 +10) | connected 10:24:29.683Z | - | no events |
+| 10:44:38 (C3 +20) | connected 10:24:29.683Z | - | no events; C4 opened next |
+| 10:44:51 | connected | connected 10:44:41.716Z | C4: build 9, pid 2354 (process start 09:12:14Z), session start 10:44:46Z (server); Ping 1 answered 10:44:50.9 (server stamp 10:44:54Z). **C4's last interaction.** |
+| 10:54:53 (C3 +30, C4 +10) | connected 10:24:29.683Z | connected 10:44:41.716Z | no events |
+| 11:05:01 (C3 +40, C4 +20) | connected | connected | no events |
+| 11:15:06 (C3 +50, C4 +30) | connected | connected | no events |
+| 11:25:15 (C3 +60, C4 +40) | **DISCONNECTED 2026-12-10T11:24:43.981Z** | connected 10:44:41.716Z | C3: `shiny:disconnected` 11:24:43.981, grey overlay, "Disconnected from the server. Reload"; logger present, not discarded. **C3 cut 60 min 5.5 s after its own Ping, while C4 (pinged 20 min after C3) stayed connected: the timer is per session.** |
 
 ## D. Address bar
 
