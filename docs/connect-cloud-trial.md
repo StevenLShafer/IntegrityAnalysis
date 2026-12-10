@@ -365,3 +365,18 @@ within about a minute, so there is no warm cache between deployments.
   **#8 duration, estimated:** started 06:39Z, reported live by ~06:52Z,
   so **about 13 min or less** with the 89-package manifest, against
   ~25 min with OpenMx. Exact figure to be read from #8's detail page.
+
+### Idle timeout (experiment 3): lower bound
+
+- Tab idle since 06:53:42Z (PDF loaded, then untouched), watched by
+  Claude in Chrome for "Reload". No Gmail alert by 08:11:25Z, and Steve
+  reports "It's still alive!". **An idle session survived at least
+  77 min** (shinyapps.io: 15 min). The test was ended deliberately here,
+  to use the same idle session for redeploy run 3, so the actual limit
+  was not reached. Could not determine whether it is configurable.
+
+### Redeploy run 3 (idle session from run 2)
+
+- 08:11:25Z: pushing the held trial-notes commits to `connect-cloud-trial`
+  (docs only; manifest unchanged, 89 packages) to start an automatic
+  publish while the idle tab stays open and watched.
