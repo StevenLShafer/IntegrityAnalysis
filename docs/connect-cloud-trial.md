@@ -317,8 +317,17 @@ Likely triggers, by matching times to pushes on `connect-cloud-trial`
   finished (≈06:38:30Z): header "Publishing in progress" but **Start
   time N/A, Duration N/A**, no OS/R versions yet. So it had not started,
   although #6 was done and History showed #8 with a blue (active?)
-  clock. Could not determine whether #8 overtook #7 in the queue.
-- #8 ↔ 1d661d4 (trial notes merge), pushed ~06:25Z.
+  clock.
+- #8 ↔ 1d661d4 **confirmed** (contains the 89-package manifest):
+  Author Automatic publish, created 8:25 PM [06:25Z], **Start 8:39 PM
+  [06:39Z]**, right after #6 finished. Still building at 06:50Z.
+
+**#8 overtook #7.** #7 was created 10 min earlier but had not started
+when #8 did. So when deployments pile up, Connect Cloud starts the
+*newest* waiting one, not the oldest; an older waiting one is left
+showing "Publishing in progress" with Start N/A. Whether #7 ever runs, or
+is quietly superseded, is still open. For stanpumpR: a burst of pushes
+costs one build after the running one, not one per push.
 - #5: **not a push.** Detail page: Author Steven Shafer, Client
   Connect Cloud UI (a manual Republish), commit 2785ae1, Start 7:33 PM
   [05:33Z], **Duration 24 min 39 s**, 4 GB / 1 CPU, R 4.5.3. Same
