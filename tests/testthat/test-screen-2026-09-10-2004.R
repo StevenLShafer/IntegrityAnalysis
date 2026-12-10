@@ -20,7 +20,7 @@
 # .apiReadUpload() - and checked to FAIL on 28d7ee1 (the blank-first-line
 # file: about 16 s and read; the gzip: inflated and read).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 blankThenLong <- function(KB) {

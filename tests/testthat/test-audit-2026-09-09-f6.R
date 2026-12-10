@@ -18,7 +18,7 @@
 # with the change in R/P_Calc.R. Every assertion was checked to FAIL on
 # ca8433c, the code the audit read.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 runP <- function(d, m = 100000, seed = 42) {

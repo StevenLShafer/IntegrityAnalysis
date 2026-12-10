@@ -19,7 +19,7 @@
 # there (a 2,000 x 2,009 frame); 300 blocks took 6.4 s and 3,333 blocks
 # were not attempted (the fold is cubic in the blocks).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 rawXlsx <- function(m) {

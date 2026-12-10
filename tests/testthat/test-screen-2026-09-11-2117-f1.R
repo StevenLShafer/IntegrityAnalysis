@@ -17,7 +17,7 @@
 # docx with a long field-data run and checking it passes as "docx" and
 # was refused as "xlsx".
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(officer); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(officer); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # a docx with a long base64 <w:fldData> run spliced into document.xml,

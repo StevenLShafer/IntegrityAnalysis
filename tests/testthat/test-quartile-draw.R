@@ -9,7 +9,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Opus 5), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 medRow <- function(N, med, q1, q3, qDec = 0, medDec = 1)

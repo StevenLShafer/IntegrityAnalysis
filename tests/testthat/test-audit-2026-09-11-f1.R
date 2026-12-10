@@ -21,7 +21,7 @@
 # - judged against the exact enumeration the report gives, and checked
 # to FAIL on baad77c (0.003285 and the interval miss).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # the auditor's fixture: J binary variables, `bad` the extreme one,

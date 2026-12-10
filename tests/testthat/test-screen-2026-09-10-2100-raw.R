@@ -13,7 +13,7 @@
 # themselves on a compressed stream and checked to FAIL on 7fd6545 (the
 # readers inflated it).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 gzipRows <- function(n) {

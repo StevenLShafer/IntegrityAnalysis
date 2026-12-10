@@ -16,7 +16,7 @@
 # per the AGENTS.md rule: the F1 test drives the screen's own cells
 # through parseBaselineTableJats(), and was checked to FAIL on ae37f0e.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that("an implied arm size the analysis could never accept does not sink the document", {

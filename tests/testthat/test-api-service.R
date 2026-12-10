@@ -17,7 +17,7 @@ skip_if_not_installed("callr")
 # attach runApiService() performs at startup (and the convention every
 # other Monte-Carlo test file follows, e.g. test-adaptive-m.R).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng); library(openxlsx)
 }))
 

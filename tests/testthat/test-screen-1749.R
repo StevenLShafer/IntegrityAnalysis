@@ -5,7 +5,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-06.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 longFrame <- function(n, levelsPerVar = 1L) {

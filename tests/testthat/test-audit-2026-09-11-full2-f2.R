@@ -22,7 +22,7 @@
 # /analyze requests are in test-api-service.R) - with the report's four
 # controls, and checked to FAIL on 7c6583f (one trial, 0.005275).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 wideCsv <- function(ids, var = '"Age, mean (SD)","50.0 (10.0)","50.5 (10.0)"') {

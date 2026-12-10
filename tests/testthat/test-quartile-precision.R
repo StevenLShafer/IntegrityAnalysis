@@ -6,7 +6,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-07.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 vd <- function(d) shiny::isolate(validateData(d))
 med <- function(med, q1, q3, n = 30, rm = 2, ro = 2) data.frame(
