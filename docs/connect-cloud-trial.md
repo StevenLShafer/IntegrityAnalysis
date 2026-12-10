@@ -348,3 +348,8 @@ within about a minute, so there is no warm cache between deployments.
   go live. #8 started 06:39Z (commit 1d661d4).
 - 06:52:10Z: Steve: "#8 is live, tab didn't change". No reload, overlay or
   disconnect banner seen. Liveness not yet exercised.
+- 06:53:42Z: Steve: "I've loaded the PDF, but I'm not going to do anything."
+  Claude in Chrome is watching the tab for "Reload" to appear. From here
+  the tab is left idle, which doubles as the start of the idle-timeout
+  test (experiment 3). To confirm: whether the PDF load happened after
+  #8 went live (≈06:52Z) and was processed by the server.
