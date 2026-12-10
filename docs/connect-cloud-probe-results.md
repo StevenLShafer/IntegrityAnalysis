@@ -131,3 +131,20 @@ original is quoted where it matters.
   "Shiny connection closed" at 08:35:21 and 08:36:11 server time. No line
   about pid 1177 stopping. When the old process exited: could not
   determine from the logs.
+
+### Run A2 (build 2 -> 3, commit e19cd58)
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 08:40:25.65 | Fresh probe tab connected (build 2, pid 1324, process start 08:34:53Z server) |
+| 08:40:37 | Ping 1 answered by build 2, pid 1324 (server stamp 08:40:41Z) |
+| 08:40:42.7 -> 08:40:46.0 | `git push` of e19cd58 |
+| 08:40:51.79 | Tab: `shiny:disconnected`; "DISCONNECTED 2026-12-10T08:40:51.794Z"; grey overlay; "Disconnected from the server." / "Reload" |
+| 08:40:52 (server) | History #4, Automatic publish: request processed |
+| 08:40:54 (server) | "Worker process started", same host, "Process ID: 1471"; "Listening" 08:40:55; Duration "3 secs", "Successfully published" |
+| 08:41:25 | Ping in the old tab: **no answer** |
+| 08:46:06 | Five minutes on: Ping in the old tab, **no answer**; still DISCONNECTED with the Reload dialog |
+
+- Again no `shiny:reconnecting`. Push done to disconnect 5.8 s; the
+  disconnect (about 08:40:54 server time) again coincides with the new
+  worker's start.
