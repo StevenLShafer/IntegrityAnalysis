@@ -28,7 +28,7 @@ skip_if_not_installed("openxlsx")
 # runApiService() perform at startup, and the convention every other
 # Monte-Carlo test file follows.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng); library(openxlsx)
 }))
 

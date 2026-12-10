@@ -3,7 +3,7 @@
 # category cell NA in one arm, or a zero-margin column, made the
 # chi-square statistic NaN and if (P == 1) fatal).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

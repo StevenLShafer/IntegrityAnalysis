@@ -18,7 +18,7 @@
 # through .apiReadUpload() and the gate directly - and checked to FAIL on
 # b1c1dea (zstd and LZMA read end to end; 25 MiB of newlines 550 MB).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 twoLines <- c("Variable,Arm A (n=10),Arm B (n=10)", '"Age, mean (SD)","45.3 (12.1)","46.1 (11.8)"')

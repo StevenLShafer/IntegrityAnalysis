@@ -17,7 +17,7 @@
 # checked to FAIL on 7fd6545 (5,000 lines of a 100 KB id, a 500 MB
 # template).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 markerCsv <- function(idBytes, rows) {

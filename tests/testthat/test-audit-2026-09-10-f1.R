@@ -10,7 +10,7 @@
 # integer-distance reference on the same draws, not against a different
 # tolerance constant. Checked to FAIL on 3ac3568 (trial p 0.00609).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

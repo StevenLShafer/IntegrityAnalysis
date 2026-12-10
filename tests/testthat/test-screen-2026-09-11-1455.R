@@ -20,7 +20,7 @@
 # through .apiReadUpload() - and checked to FAIL on ba6f5ea (28 s at
 # 500,000 chars; the guard passed the file).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # a workbook whose one marker cell is `nchars` non-ASCII characters,
