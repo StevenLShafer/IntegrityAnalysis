@@ -386,3 +386,7 @@ within about a minute, so there is no warm cache between deployments.
   [08:11Z]**, the same minute as the push (nothing ahead in the queue).
   Expected live ≈08:22Z if it matches #8's 10 min 21 s. #7 still shows
   a clock with no start: it was never run, and nothing cleans it up.
+- ~08:20Z: Steve opened History from the watched tab and lost the app
+  page ("It's now doing the initial deployment"). **Run 3 produced no
+  result.** Redeploy and idle tests move to the session probe
+  (branch `connect-cloud-probe`, run overnight from Steve's computer).
