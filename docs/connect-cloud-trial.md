@@ -312,7 +312,12 @@ Likely triggers, by matching times to pushes on `connect-cloud-trial`
   **Duration 25 min 30 s**, so live ≈06:38:30Z. This commit still carries
   the old 117-package manifest (IntegrityAnalysis pinned at 652059c), so
   it still compiled OpenMx.
-- #7 ↔ 3064259 (bot: 89-package manifest, no OpenMx), 06:15:23Z.
+- #7 ↔ 3064259 **confirmed** (bot: 89-package manifest, no OpenMx):
+  Author Automatic publish, created 8:15 PM [06:15Z]. Seen after #6 had
+  finished (≈06:38:30Z): header "Publishing in progress" but **Start
+  time N/A, Duration N/A**, no OS/R versions yet. So it had not started,
+  although #6 was done and History showed #8 with a blue (active?)
+  clock. Could not determine whether #8 overtook #7 in the queue.
 - #8 ↔ 1d661d4 (trial notes merge), pushed ~06:25Z.
 - #5: **not a push.** Detail page: Author Steven Shafer, Client
   Connect Cloud UI (a manual Republish), commit 2785ae1, Start 7:33 PM
