@@ -204,3 +204,34 @@ original is quoted where it matters.
   it was visible during the 2.3 s gap: could not determine (no
   screenshot in that window). The notification's text was not captured
   in this run.
+
+### Run B2 (build 5 -> 6, commit 6e18c9c)
+
+From B2 on, the tab logger also samples every 100 ms whether the grey
+overlay is present, whether Connect's `#ss-connect-dialog` is displayed
+and its text, and the text of Shiny's notification panel.
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 08:58:10.78 | Fresh tab at `?reconnect=1` connected: build 5, pid 1765, allowReconnect TRUE |
+| 08:58:22 | Ping 1 answered by build 5, pid 1765 (server stamp 08:58:25Z) |
+| 08:58:29.6 -> 08:58:32.9 | `git push` of 6e18c9c |
+| 08:58:39 (server) | History #7, Automatic publish: request processed |
+| 08:58:37.77 | **Connect's dialog shown: "Attempting to reconnect..."** (before Shiny reports anything) |
+| 08:58:38.52 | `shiny:disconnected`; "DISCONNECTED 2026-12-10T08:58:38.515Z"; grey overlay; Connect's dialog now **"Disconnected from the server. Reload"** (displayed); Shiny's notification **"Attempting to reconnect in 1s" / "Try now"** |
+| 08:58:39.56 | Shiny's notification: "Attempting to reconnect..." / "Try now" |
+| 08:58:40.06 | Connect's dialog hidden |
+| 08:58:41 (server) | "Worker process started", same host, "Process ID: 1912"; Duration "3 secs", "Successfully published" |
+| 08:58:40.87 | `shiny:connected`; "connected 2026-12-10T08:58:40.870Z"; overlay removed |
+| 08:58:41.03 / 41.13 | `shiny:sessioninitialized`; notification removed |
+| 08:58:41.18 | Server info: **build 6, pid 1912**, process start 08:58:41Z, session start 08:58:45Z (server) |
+| 08:59:18 | Ping answered: "ping 1 answered by build 6, pid 1912 at 2026-12-10T08:59:22Z" |
+| 09:03:52 | Five minutes on: "ping 2 answered by build 6, pid 1912 at 2026-12-10T09:03:56Z"; still connected |
+
+- Reconnected to the new build by itself, as in B1: 2.4 s from
+  disconnect to connected; 3.4 s from Connect's first "Attempting to
+  reconnect..." to the notification going away. New server session
+  again (session start changed, ping counter restarted).
+- During the gap the user sees, at once, Connect's "Disconnected from
+  the server. Reload" and Shiny's "Attempting to reconnect in 1s / Try
+  now", for about 1.5 s. Again no `shiny:reconnecting` event.
