@@ -172,3 +172,35 @@ original is quoted where it matters.
   run. New tabs got the new build in a new R process on the same host.
 - Push to new build live: about 10 s (publish logged 2-6 s after the
   push returned, then 3-5 s to "Successfully published").
+
+## B. Redeploy vs a live session opened with `?reconnect=1`
+
+### Run B1 (build 4 -> 5, commit 3711940)
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 08:52:13.78 | Fresh tab at `<app url>?reconnect=1` connected: build 4, pid 1618, "allowReconnect: TRUE"; client side `Shiny.shinyapp.$allowReconnect` true |
+| 08:52:25 | Ping 1 answered by build 4, pid 1618 (server stamp 08:52:28Z) |
+| 08:52:32.1 -> 08:52:35.4 | `git push` of 3711940 |
+| 08:52:41 (server) | History #6, Automatic publish: request processed |
+| 08:52:40.64 | `shiny:disconnected`; client state "DISCONNECTED 2026-12-10T08:52:40.639Z"; grey overlay; Shiny's reconnect notification added (`#shiny-notification-reconnect`); Connect's `#ss-connect-dialog` ("Disconnected from the server. Reload") also added |
+| 08:52:43 (server) | "Worker process started", same host, "Process ID: 1765"; Duration "2 secs", "Successfully published" |
+| 08:52:42.96 | `shiny:connected`; **client state "connected 2026-12-10T08:52:42.958Z"**; overlay removed |
+| 08:52:43.15 | `shiny:sessioninitialized`; reconnect notification removed at 08:52:43.22 |
+| 08:52:43.29 | Server info re-rendered: **build 5, pid 1765**, process start 08:52:43Z, session start 08:52:47Z (server) |
+| 08:53:26 | Ping answered: "ping 1 answered by build 5, pid 1765 at 2026-12-10T08:53:29Z" |
+| 08:58:00 | Five minutes on: "ping 2 answered by build 5, pid 1765 at 2026-12-10T08:58:04Z"; still connected |
+
+- **The tab reconnected by itself to the new build, 2.3 s after it
+  dropped, without a reload.** It is a new server session: the session
+  start changed and the probe's ping counter restarted at 0 (the output
+  re-rendered as "ping 0 answered by build 5"). Server-side state of the
+  old session is gone; the page (and its inputs) survived.
+- No `shiny:reconnecting` event fired, so the probe's line never read
+  "reconnecting": it went DISCONNECTED -> connected. What the user sees
+  in between is the grey overlay and Shiny's reconnect notification for
+  about 2.5 s. Connect's "Disconnected from the server. Reload" dialog is
+  in the page but hidden (`display: none`) after the reconnect; whether
+  it was visible during the 2.3 s gap: could not determine (no
+  screenshot in that window). The notification's text was not captured
+  in this run.
