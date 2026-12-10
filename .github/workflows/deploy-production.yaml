@@ -145,12 +145,26 @@ jobs:
             # deployed. DEPLOY_SHA is the commit checked out and installed
             # above - the same value the log line at the end prints.
             writeLines(Sys.getenv("DEPLOY_SHA"), file.path(stage, "build-sha.txt"))
-            # RETRY THE TRANSIENT COLLISION (2026-08-27). shinyapps.io
-            # serializes deploys per ACCOUNT, not per app, so a
-            # production deploy and a PR-app deploy that overlap fail
+            # RETRY THE TRANSIENT COLLISION (2026-08-27). Deploys fail
             # with "another deploy is in progress... most likely a
             # transient error. Please try again in a bit." That cost
-            # three manual re-runs on 2026-08-27 alone.
+            # three manual re-runs on 2026-08-27 alone, when it was
+            # read as shinyapps.io serializing deploys per ACCOUNT, so
+            # that overlapping production and PR-app deploys collide.
+            #
+            # That reading is NOT settled (2026-12-10). The evidence
+            # since points per APPLICATION: stanpumpR records that
+            # shinyapps.io allows one deploy task per application and
+            # answers a second with HTTP 409 (its shiny-pr-2-deploy.yaml);
+            # cleanup-pr-app.yaml here sees a PR app 409 "until ITS OWN
+            # build finishes"; and on PR #500 the refusals were confined
+            # to that PR's app after deploy-pr-app had cancelled runs
+            # mid-upload (now fixed there: cancel-in-progress false).
+            # The 2026-08-27 logs have expired, so whether that day's
+            # collisions were cross-app or a stranded task on one app
+            # cannot be checked. The retry stays either way: it is
+            # harmless when the cause is per-app, and needed if it is
+            # per-account.
             #
             # A shared GitHub Actions concurrency group is the obvious
             # fix and is the WRONG one: even with cancel-in-progress
