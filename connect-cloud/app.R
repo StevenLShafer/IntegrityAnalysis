@@ -4,5 +4,5 @@
 # as a GitHub-sourced dependency. Connect Cloud publishes this directory.
 #
 # Deploy trigger (trial only; change this line to force a redeploy):
-# trial-marker 0
+# trial-marker 1
 IntegrityAnalysis::run_app(testNote = "Connect Cloud trial copy - not production")
