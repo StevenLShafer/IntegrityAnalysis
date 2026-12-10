@@ -8,7 +8,53 @@ original is quoted where it matters.
 
 ## Summary
 
-(Written at the end of the night; see the sections below until then.)
+1. **Does a redeploy drop a live session? Yes, every time.** 7 of 7
+   runs (A1-A4, B1-B3): the session was cut within about a second of
+   the new worker starting, 5-10 s after `git push` returned (5.2-9.5 s).
+   Without allowReconnect (A, 4 of 4) the tab is then dead for good:
+   grey page, Connect's "Disconnected from the server." with a "Reload"
+   link, and Pings unanswered right after the deploy (4 of 4) and 5
+   minutes later (3 of 3). Each
+   redeploy starts a new R process (new pid) in the same container; new
+   tabs get the new build.
+2. **How long does an idle session survive? 60 minutes after its last
+   interaction** (3 of 3 valid runs: 60:01.6, 60:05.5, 60:05.5), then it
+   is cut with the same grey page and "Disconnected ... Reload", with no
+   warning. The clock is per session (another tab's activity does not
+   extend it) and only the session dies; the R process stayed up (one
+   process served sessions for 2.5 h). A fourth run (C1) was lost to the
+   browser, not the server.
+3. **Does allowReconnect help? Yes, for redeploys.** 3 of 3 runs (B1-B3):
+   a tab opened with `?reconnect=1` showed "Attempting to reconnect in
+   1s / Try now" over a grey page for about 2.5 s and reconnected by
+   itself to the **new** build, and Pings then answered from the new
+   process. But it is a **new server session**: server-side state
+   (anything held in `session` or reactive values, e.g. an upload or a
+   result) is gone, while the page and its inputs remain. Shiny's
+   `shiny:reconnecting` event never fired. Whether it also rescues an
+   idle-timed-out session was not tested.
+4. **Does the address bar show the app's own URL? Only in a tab of its
+   own.** Opened directly, the address bar shows
+   `https://01a25f12-18ca-b276-81b2-3ce9f3c5615a.share.connect.posit.cloud/`
+   and "Push ?trial=1" changes it to `.../?trial=1` without a reload.
+   Inside the Connect Cloud console the app is an iframe ("top window:
+   NO, in a frame"): the address bar keeps the console URL and never
+   shows the query string.
+
+Also found:
+
+- The probe's manifest as handed off could not build: it pinned digest
+  0.6.34, which R 4.5 cannot compile. Its digest entry was replaced by
+  the 0.6.39 entry the big app's Connect Cloud manifest uses (the one
+  change outside `PROBE_BUILD`; see Setup). After that, every redeploy
+  took 2-5 s ("Duration"), about 10 s from push to the new build being
+  live.
+- Connect Cloud's build log blamed the digest failure on "insufficient
+  memory"; the real error was a compile error.
+- The new content item took the repository's name, "IntegrityAnalysis",
+  as its title; it was renamed `session-probe`. It is left published
+  (sharing at the defaults, org and public access disabled) for Steve
+  to decide on.
 
 ## Setup
 
@@ -302,8 +348,9 @@ and its text, and the text of Shiny's notification panel.
 
 - Build 9 (commit 135eec1, History #10, "3 secs") was pushed at
   09:12:06 to carry the A4 and D results, before the test started.
-  Nothing is pushed during the test; results are committed locally and
-  pushed after it ends.
+  Nothing was pushed during the test; results were committed locally and
+  pushed after it ended, with a final PROBE_BUILD bump to 10 so that
+  push, too, redeploys only through PROBE_BUILD.
 - 09:12:39.07 fresh plain tab connected: build 9, pid 2354, process
   start 09:12:14Z (server), session start 09:12:43Z (server).
 - 09:12:48 Ping 1 answered by build 9, pid 2354 (server stamp 09:12:52Z).
@@ -385,6 +432,33 @@ together, about 60 min after C4's Ping.
 | 11:05:01 (C3 +40, C4 +20) | connected | connected | no events |
 | 11:15:06 (C3 +50, C4 +30) | connected | connected | no events |
 | 11:25:15 (C3 +60, C4 +40) | **DISCONNECTED 2026-12-10T11:24:43.981Z** | connected 10:44:41.716Z | C3: `shiny:disconnected` 11:24:43.981, grey overlay, "Disconnected from the server. Reload"; logger present, not discarded. **C3 cut 60 min 5.5 s after its own Ping, while C4 (pinged 20 min after C3) stayed connected: the timer is per session.** |
+| 11:35:23 (C4 +50) | (cut) | connected 10:44:41.716Z | no events |
+| 11:45:33 (C4 +60) | (cut) | **DISCONNECTED 2026-12-10T11:44:56.367Z** | C4: `shiny:disconnected` 11:44:56.367, grey overlay, "Disconnected from the server. Reload"; logger present, not discarded. **Cut 60 min 5.5 s after its own Ping**, 20 min after C3, as a per-session timer predicts |
+
+- 11:45:48 a fresh tab (opened only to check, then closed) got build 9,
+  **pid 2354, process start 09:12:14Z**: the R process was still up
+  59 s after its last idle session was cut, and had served sessions for
+  2.5 h.
+
+### C, all runs
+
+| Run | Last interaction (Ping) | Cut | Idle survived |
+|---|---|---|---|
+| C1 | 09:12:48 | could not determine (tab lost to the browser) | - |
+| C2 | 09:23:38.6 | 10:23:40.167 | 60 min 1.6 s |
+| C3 | 10:24:38.5 | 11:24:43.981 | 60 min 5.5 s |
+| C4 | 10:44:50.9 | 11:44:56.367 | 60 min 5.5 s |
+
+- An untouched session lasts **60 minutes after its last interaction**
+  (to within about 5 s), then Connect cuts it: grey page, "Disconnected
+  from the server." and "Reload". Nothing warns first.
+- The clock is **per session**: another session's activity on the same
+  process does not extend it (C3 vs C4). The cut is the session's, not
+  the process's: the R process stayed up throughout and kept serving
+  new sessions.
+- Not tested: whether a `?reconnect=1` session comes back after an idle
+  cut, and whether server-side output alone (no input, e.g. `?tick=1`)
+  counts as activity.
 
 ## D. Address bar
 

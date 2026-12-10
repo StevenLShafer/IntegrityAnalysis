@@ -12,7 +12,7 @@
 # Nothing ticks on its own, so an untouched tab is genuinely idle
 # (add ?tick=1 for a once-a-second server heartbeat instead).
 
-PROBE_BUILD <- "9"   # change this line to force a redeploy
+PROBE_BUILD <- "10"   # change this line to force a redeploy
 
 library(shiny)
 
