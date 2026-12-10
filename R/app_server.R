@@ -638,10 +638,8 @@ app_server <- function(input, output, session) {
   # widget), and skip the validation pass: adding empty structure is not
   # a data change worth a fresh error log.
   currentGrid <- function() {
-    if (!is.null(input$dataGrid)) {
-      if (is.data.frame(input$dataGrid)) input$dataGrid
-      else rhandsontable::hot_to_r(input$dataGrid)
-    } else reactiveData()
+    if (!is.null(input$dataGrid)) .gridToDf(input$dataGrid)
+    else reactiveData()
   }
 
   observeEvent(input$addRows, {
@@ -677,8 +675,7 @@ app_server <- function(input, output, session) {
     # list) which hot_to_r() decodes; shiny::testServer can instead
     # inject a plain data.frame directly, keeping this flow headlessly
     # testable without faking the widget's wire format.
-    edited <- if (is.data.frame(input$dataGrid)) input$dataGrid
-              else rhandsontable::hot_to_r(input$dataGrid)
+    edited <- .gridToDf(input$dataGrid)
     # Rows with no content at all are dropped silently - the blank-entry
     # starter provides eight empty rows, and unused ones are not data
     # entry errors.
