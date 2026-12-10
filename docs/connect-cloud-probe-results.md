@@ -235,3 +235,29 @@ and its text, and the text of Shiny's notification panel.
 - During the gap the user sees, at once, Connect's "Disconnected from
   the server. Reload" and Shiny's "Attempting to reconnect in 1s / Try
   now", for about 1.5 s. Again no `shiny:reconnecting` event.
+
+### Run B3 (build 6 -> 7, commit c06ac84)
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 09:04:03.64 | Fresh tab at `?reconnect=1` connected: build 6, pid 1912, allowReconnect TRUE |
+| 09:04:15 | Ping 1 answered by build 6, pid 1912 (server stamp 09:04:18Z) |
+| 09:04:20.8 -> 09:04:24.1 | `git push` of c06ac84 |
+| 09:04:30 (server) | History #8, Automatic publish: request processed |
+| 09:04:28.89 | Connect's dialog shown: "Attempting to reconnect..." |
+| 09:04:29.56 | `shiny:disconnected`; "DISCONNECTED 2026-12-10T09:04:29.556Z"; grey overlay; Connect's dialog "Disconnected from the server. Reload"; Shiny's notification "Attempting to reconnect in 1s" / "Try now" |
+| 09:04:30.59 | Notification: "Attempting to reconnect..." / "Try now" |
+| 09:04:31.09 | Connect's dialog hidden |
+| 09:04:32 (server) | "Worker process started", same host, "Process ID: 2060"; Duration "3 secs", "Successfully published" |
+| 09:04:32.12 | `shiny:connected`; "connected 2026-12-10T09:04:32.122Z"; overlay removed |
+| 09:04:32.29 / 32.38 | `shiny:sessioninitialized`; notification removed |
+| 09:04:32.45 | Server info: **build 7, pid 2060**, process start 09:04:32Z, session start 09:04:36Z (server) |
+| 09:04:54 | Ping answered: "ping 1 answered by build 7, pid 2060 at 2026-12-10T09:04:58Z" |
+| 09:09:31 | Five minutes on: "ping 2 answered by build 7, pid 2060 at 2026-12-10T09:09:35Z"; still connected |
+
+- Screenshots taken during the gap show the page greyed out with
+  Shiny's "Attempting to reconnect... / Try now" box bottom right
+  (Connect's dialog already hidden by then), then the page back,
+  un-greyed, on build 7.
+- Same as B1 and B2: 2.6 s disconnect -> connected, 3.5 s from Connect's
+  first message to the notification going away; new server session.
