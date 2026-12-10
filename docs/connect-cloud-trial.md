@@ -359,3 +359,9 @@ within about a minute, so there is no warm cache between deployments.
   Could not determine whether that session was served by the old
   instance (kept running until the session ends) or moved to the new
   one: both versions show the same banner and behave the same.
+- Info panel (06:5xZ): Last deployed 8:39 PM [06:39Z], commit 1d661d4,
+  i.e. #8 is the live version; "Last deployed" shows the deployment's
+  *start* time, not when it went live. #7 (3064259) was never deployed.
+  **#8 duration, estimated:** started 06:39Z, reported live by ~06:52Z,
+  so **about 13 min or less** with the 89-package manifest, against
+  ~25 min with OpenMx. Exact figure to be read from #8's detail page.
