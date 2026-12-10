@@ -246,3 +246,27 @@ serving.
 Two further notes for later: the 04:14:16 line pins the Republish click
 to the second; and the app process stayed up through the crash (the
 error closes the one session, not the worker).
+
+### 2026-12-10, CORRECTION to run 1: the push DID deploy
+
+The Info panel Steve had been reading was **stale** (not refreshed).
+After a refresh it reads **"Last deployed: December 9, 2026 at 6:00 PM
+(commit 60e66e1)"**, i.e. 04:00Z, the run-1 push. So **auto-publish on
+push works**. The "no redeploy happened" conclusions above (run 1, and
+"no build started" in the crash note) were drawn from that stale panel
+and from a Logs view that may show one deployment's log only. They
+are withdrawn until the deployment history and the 60e66e1
+deployment's own log are read.
+
+Observations that now need re-reading in that light:
+- Steve's Chrome assistant saw a change on the page between 04:05:04
+  and 04:05:34Z. Possibly the new version going live, about 4 min after
+  the push. If so, the second publish reused the built packages (the
+  first took 26 min).
+- Steve's original tab (manuscript `ALN-D-26-01970_reviewer` loaded
+  ~03:53Z) still showed its grid at ~04:10Z, and the runtime log shows
+  that session closing only at 04:14:16Z, when the Republish click
+  navigated the tab. If the new version went live at ~04:05, the old
+  session survived the redeploy for ~9 minutes. **Not yet established**:
+  the session was not exercised after 04:05, so it may have been
+  visually intact but disconnected from a live server.
