@@ -148,3 +148,27 @@ original is quoted where it matters.
 - Again no `shiny:reconnecting`. Push done to disconnect 5.8 s; the
   disconnect (about 08:40:54 server time) again coincides with the new
   worker's start.
+
+### Run A3 (build 3 -> 4, commit 5b6ffb3)
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 08:46:18.07 | Fresh probe tab connected (build 3, pid 1471, process start 08:40:54Z server) |
+| 08:46:25 | Ping 1 answered by build 3, pid 1471 (server stamp 08:46:28Z) |
+| 08:46:30.5 -> 08:46:34.2 | `git push` of 5b6ffb3 |
+| 08:46:40 (server) | History #5, Automatic publish: request processed |
+| 08:46:39.89 | Tab: `shiny:disconnected`; "DISCONNECTED 2026-12-10T08:46:39.893Z"; grey overlay; "Disconnected from the server." / "Reload" |
+| 08:46:42 (server) | "Worker process started", same host, "Process ID: 1618"; "Listening" 08:46:43; Duration "3 secs", "Successfully published" |
+| 08:47:14 | Ping in the old tab: **no answer** |
+| 08:51:55 | Five minutes on: Ping in the old tab, **no answer**; still DISCONNECTED with the Reload dialog |
+
+### A, all three runs
+
+- 3 of 3: the live session was cut within about 1 s of the new worker
+  starting (5.7-9.5 s after `git push` returned), with no reconnect
+  attempt. The tab showed Shiny's grey overlay and Connect's
+  "Disconnected from the server." / "Reload" dialog and stayed that way.
+  A Ping after the deploy and again 5 min later got no answer in every
+  run. New tabs got the new build in a new R process on the same host.
+- Push to new build live: about 10 s (publish logged 2-6 s after the
+  push returned, then 3-5 s to "Successfully published").
