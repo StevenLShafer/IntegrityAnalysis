@@ -191,3 +191,31 @@ from that extract; the middle of the install is not visible in it.
 compiling the packages Connect Cloud does not provide prebuilt. No
 memory, time or size limit was hit. Whether a redeploy reuses the built
 library (same manifest) is measured by Experiment 2's first run.
+
+### 2026-12-10: Experiment 2, run 1: **no redeploy happened** (inconclusive)
+
+- **04:00:48Z** pushed `60e66e1` (trial-marker 0 → 1) to
+  `connect-cloud-trial`, with "Automatically publish on push" ON.
+- At 04:12Z, and again later, the content's Info panel still read
+  **"Last deployed: December 9, 2026 at 5:19 PM (commit 30d8f2d)"**, the
+  first publish. **The push did not trigger a republish.** The cause was
+  not determined; this session cannot read the repository's webhooks or
+  GitHub App installations.
+- Info panel also shows the instance size: **4 GB memory, 1 CPU**.
+- About 04:13Z Steve clicked **Republish** in the console. That replaced
+  the app in the console tab with a progress page (steps 1–3 all grey,
+  "Waiting for logs…"). Lesson: the app must be watched in its **own
+  tab**, because the console's own navigation ends the session.
+  Steve then opened the app in a separate tab and loaded a manuscript
+  (`ALN-D-26-01365_R1_reviewer.pdf`, extracted: "table page 79, 3
+  arm(s)").
+- About 04:21Z the progress page still showed nothing started. After a
+  refresh the console showed the app (fresh session, as any refresh
+  does). Info still read **commit 30d8f2d, 5:19 PM**. The manual
+  Republish also did not deploy.
+- The separate app tab kept its manuscript, grid and message and did not
+  reload. Since no deploy happened, that says nothing about redeploys;
+  it only shows the app idle-surviving for several minutes.
+
+**Run 1 result: could not determine.** Neither auto-publish on push nor
+a manual Republish produced a new deployment within ~20 minutes.
