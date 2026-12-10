@@ -346,3 +346,5 @@ within about a minute, so there is no warm cache between deployments.
 
 - 06:51:24Z: Steve reports the app open in its own tab, watching for #8 to
   go live. #8 started 06:39Z (commit 1d661d4).
+- 06:52:10Z: Steve: "#8 is live, tab didn't change". No reload, overlay or
+  disconnect banner seen. Liveness not yet exercised.
