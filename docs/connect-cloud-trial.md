@@ -307,8 +307,11 @@ Read from the History panel (times −10:00, UTC in brackets):
 
 Likely triggers, by matching times to pushes on `connect-cloud-trial`
 (not yet confirmed from each deployment's detail page):
-- #6 ↔ 0c9bcb6 (merge of #503, MBESS dropped), pushed 06:13:35Z. This
-  commit still carries the old 117-package manifest.
+- #6 ↔ 0c9bcb6 **confirmed**: Author Automatic publish, Client System,
+  Start 8:13 PM [06:13Z] (no queue wait; #5 had finished ~05:58Z),
+  **Duration 25 min 30 s**, so live ≈06:38:30Z. This commit still carries
+  the old 117-package manifest (IntegrityAnalysis pinned at 652059c), so
+  it still compiled OpenMx.
 - #7 ↔ 3064259 (bot: 89-package manifest, no OpenMx), 06:15:23Z.
 - #8 ↔ 1d661d4 (trial notes merge), pushed ~06:25Z.
 - #5: **not a push.** Detail page: Author Steven Shafer, Client
@@ -316,11 +319,11 @@ Likely triggers, by matching times to pushes on `connect-cloud-trial`
   [05:33Z], **Duration 24 min 39 s**, 4 GB / 1 CPU, R 4.5.3. Same
   117-package manifest as #1–#4.
 
-Open: the Durations of #6–#8; whether #7 is queued or was skipped
+Open: the Durations of #7–#8; whether #7 is queued or was skipped
 (grey vs blue clock); and whether #8 is building the 89-package
 manifest. The duration of #8 (or #7) is the first measure of a
 redeploy without OpenMx.
 
 Redeploy durations with the 117-package manifest (OpenMx compiled each
-time): #1 25 min 41 s, #2 25 min 6 s, #5 24 min 39 s. Consistent to
+time): #1 25 min 41 s, #2 25 min 6 s, #5 24 min 39 s, #6 25 min 30 s. Consistent to
 within about a minute, so there is no warm cache between deployments.
