@@ -311,9 +311,16 @@ Likely triggers, by matching times to pushes on `connect-cloud-trial`
   commit still carries the old 117-package manifest.
 - #7 ↔ 3064259 (bot: 89-package manifest, no OpenMx), 06:15:23Z.
 - #8 ↔ 1d661d4 (trial notes merge), pushed ~06:25Z.
-- #5: could not determine which push from here.
+- #5: **not a push.** Detail page: Author Steven Shafer, Client
+  Connect Cloud UI (a manual Republish), commit 2785ae1, Start 7:33 PM
+  [05:33Z], **Duration 24 min 39 s**, 4 GB / 1 CPU, R 4.5.3. Same
+  117-package manifest as #1–#4.
 
-Open: the Durations of #5–#8; whether #7 is queued or was skipped
+Open: the Durations of #6–#8; whether #7 is queued or was skipped
 (grey vs blue clock); and whether #8 is building the 89-package
 manifest. The duration of #8 (or #7) is the first measure of a
 redeploy without OpenMx.
+
+Redeploy durations with the 117-package manifest (OpenMx compiled each
+time): #1 25 min 41 s, #2 25 min 6 s, #5 24 min 39 s. Consistent to
+within about a minute, so there is no warm cache between deployments.
