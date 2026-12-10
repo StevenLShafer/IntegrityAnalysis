@@ -270,3 +270,31 @@ Observations that now need re-reading in that light:
   session survived the redeploy for ~9 minutes. **Not yet established**:
   the session was not exercised after 04:05, so it may have been
   visually intact but disconnected from a live server.
+
+### 2026-12-10: deployment history read; what run 1 actually was
+
+History panel (times −10:00): **#1** 5:19 PM ✓ (first publish);
+**#2** 6:00 PM ✓; **#3** 6:14 PM pending (Steve's Republish click);
+**#4** 6:28 PM pending (push 2785ae1).
+
+#2 detail: "Successfully published", **Author: Automatic publish**,
+Client: System, commit 60e66e1, primary file connect-cloud/app.R,
+**Start 6:00 PM, Duration 25 min 6 s**, Ubuntu 22.04, R 4.5.3, Python
+3.11, Quarto 1.11.9, 4 GB / 1 CPU.
+
+So:
+- **Auto-publish on push works** (#2 was started by the push).
+- **A redeploy with an unchanged manifest takes as long as the first
+  publish (~25 min).** The compiled packages are *not* reused between
+  deployments. #2 went live at about 04:26Z, so the page change the
+  Chrome assistant saw at 04:05 was not the switch.
+- **Deployments queue one at a time.** #3 (Republish) did not start
+  while #2 was running, and #4 waits behind #3. The progress page's
+  "Waiting for logs…" at 04:14–04:21 was #3 waiting in the queue, not a
+  stall.
+- The crash note above stands: the 04:24:42 crash happened on the #1
+  instance, before #2 went live.
+- **Run 1 is still inconclusive**, for a different reason than first
+  written: no session was open when #2 went live (~04:26). The original
+  tab had been closed by the console navigation at 04:14:16, and the
+  second tab crashed at 04:24:42.
