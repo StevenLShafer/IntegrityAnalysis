@@ -99,3 +99,35 @@ original is quoted where it matters.
   (`PromisedConnection` over `MultiplexClientChannel`), not a bare
   WebSocket, so close codes are not captured.
 - Shiny client version 1.15.0.
+
+## A. Redeploy vs a live session
+
+### Run A1 (build 1 -> 2, commit 2795cc7)
+
+| Time (Grey, UTC) | Event |
+|---|---|
+| 08:33:40.97 | Fresh probe tab connected (build 1, pid 1177, process start 08:32:36Z server) |
+| 08:34:01 | Ping 1 answered by build 1, pid 1177 (server stamp 08:34:04Z) |
+| 08:34:39 -> 08:34:42 | `git push` of 2795cc7 (start -> done) |
+| 08:34:49 (server) | History #3, Automatic publish: "Your publish request ... is now being processed." |
+| 08:34:51.56 | Tab: `shiny:disconnected`; client state "DISCONNECTED 2026-12-10T08:34:51.558Z"; Shiny's grey overlay; Connect's dialog bottom-left: **"Disconnected from the server." with a "Reload" link** (`#ss-connect-dialog`) |
+| 08:34:53 (server) | History #3 log: "Worker process started", "Process ID: 1324", "Connect version: 2026.11.1"; Duration "5 secs", "Successfully published" |
+| 08:35:38 | Ping clicked in the old tab: **no answer** (output still "ping 1 answered by build 1, pid 1177") |
+| 08:35:49 | A new tab (opened only to check, then closed) got build 2, pid 1324, process start 08:34:53Z |
+| 08:40:14 | Five minutes on: Ping in the old tab, **no answer**; still "DISCONNECTED 08:34:51.558Z" and "Disconnected from the server. Reload" |
+
+- No `shiny:reconnecting` event, no "reconnecting" text: the client went
+  straight from connected to DISCONNECTED and stayed there.
+- Allowing for the ~2.5 s clock offset, the disconnect (about 08:34:54
+  server time) coincides with the new worker's start (08:34:53 server).
+  Push done to disconnect: 9.5 s.
+- Builds 1 and 2 ran on the same host, "Running on host:
+  deployment-01a25f12-529529ff2f81c0c1d33956a3a5f05cdf-deplopzm8r"
+  (History #2 and #3 logs), pids 1177 then 1324: a redeploy starts a new
+  R process in the same container, and the old process's sessions are
+  cut as it comes up.
+- The console's runtime Logs panel (right sidebar, "Logs") shows only the
+  current process: build 2's start, then "Client connection closed" /
+  "Shiny connection closed" at 08:35:21 and 08:36:11 server time. No line
+  about pid 1177 stopping. When the old process exited: could not
+  determine from the logs.
