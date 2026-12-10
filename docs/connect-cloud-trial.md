@@ -382,3 +382,7 @@ within about a minute, so there is no warm cache between deployments.
 - 08:11:25Z: pushing the held trial-notes commits to `connect-cloud-trial`
   (docs only; manifest unchanged, 89 packages) to start an automatic
   publish while the idle tab stays open and watched.
+- #9 detail: Automatic publish, commit 150f8f0, **Start 10:11 PM
+  [08:11Z]**, the same minute as the push (nothing ahead in the queue).
+  Expected live ≈08:22Z if it matches #8's 10 min 21 s. #7 still shows
+  a clock with no start: it was never run, and nothing cleans it up.
