@@ -12,7 +12,7 @@
 # returned a template with both `TRIAL` and `trial`, and both /analyze
 # routes failed validation.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

@@ -13,7 +13,7 @@
 # handler at seed 42.                                                      #
 ############################################################################
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that(".iaOnStatedGrid: the audit's cases, the earlier screens' cases, and the unresolvable grid", {

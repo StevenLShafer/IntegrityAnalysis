@@ -24,3 +24,4 @@
 ^Dockerfile$
 ^\.dockerignore$
 ^buildspec\.yml$
+^connect-cloud$

@@ -4,7 +4,7 @@
 #
 # PROVENANCE: written by Claude Code (model Claude Fable 5.1), 2026-09-06.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 vd <- function(d) shiny::isolate(validateData(d))
 cont <- function(N = c(15, 17), MEAN = c(45.3, 46.1), SD = c(12.1, 11.8)) data.frame(

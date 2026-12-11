@@ -126,7 +126,7 @@ test_that("the build commit reaches the SERVED html, not just the object", {
       library(shiny); library(shinydashboard); library(shinyjs)
       library(shinyWidgets); library(bslib); library(rhandsontable)
       library(openxlsx); library(Rfast); library(foreach)
-      library(MBESS); library(dqrng)
+      library(dqrng)
     }))
     shiny::addResourcePath("www",
       system.file("www", package = "IntegrityAnalysis"))

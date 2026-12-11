@@ -11,7 +11,7 @@
 # handler of inst/api/plumber.R handed a raw file part - and checked to
 # FAIL on 4b6983f (ok = TRUE, overallP null, every row "No values").
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast)
+  library(shiny); library(foreach); library(Rfast)
   library(dqrng)
 }))
 

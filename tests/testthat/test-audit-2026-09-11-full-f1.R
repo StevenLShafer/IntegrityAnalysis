@@ -24,7 +24,7 @@
 # gives, q^J + J(1-q)q^(J-1)/2 with q = 100/199, and checked to FAIL on
 # 6db32ee (0.003285 and the interval miss).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 # the auditor's fixture: J binary variables, `bad` the extreme one,

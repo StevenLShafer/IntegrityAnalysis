@@ -16,7 +16,7 @@
 # report's own path - the fill, with the screen's own shapes - and every
 # assertion was checked to FAIL on a4a6840.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 peak <- function(expr) {

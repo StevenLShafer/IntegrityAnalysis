@@ -17,7 +17,7 @@
 # timing (8 s for the 10,000-token cell, 134 s for the bare cells; both
 # admitted there).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(openxlsx); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(openxlsx); library(foreach); library(Rfast); library(dqrng)
 }))
 
 bigCellCsv <- function(T) {

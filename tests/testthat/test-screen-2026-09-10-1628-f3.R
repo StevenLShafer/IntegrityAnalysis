@@ -12,7 +12,7 @@
 # the S2 test does - and checked to FAIL on 84051f3 ("N" and "n" both
 # spelled "category n"; two columns where there are three levels).
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 cannedResponse <- function(levels) {

@@ -20,7 +20,7 @@
 # exported barnettTStats() -> barnettDispersion() path the report names,
 # and checked to FAIL on 32de737/a94674d with the reported error.
 suppressWarnings(suppressPackageStartupMessages({
-  library(shiny); library(foreach); library(MBESS); library(Rfast); library(dqrng)
+  library(shiny); library(foreach); library(Rfast); library(dqrng)
 }))
 
 test_that(".bdLogLik agrees with the plain t-density on ordinary inputs (no regression)", {
